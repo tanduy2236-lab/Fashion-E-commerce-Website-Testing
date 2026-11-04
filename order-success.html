@@ -1,0 +1,50 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đặt hàng thành công - StyleZone</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/order-success.js" defer></script>
+</head>
+<body>
+  <header class="header">
+    <a href="index.html" class="logo">StyleZone<span>.</span></a>
+    <nav class="navigation">
+      <a href="index.html">Trang chủ</a>
+      <a href="cart.html">Giỏ hàng</a>
+    </nav>
+  </header>
+
+  <main class="checkout-section">
+    <section id="successContent" class="checkout-success">
+      <div class="checkout-success-icon">✅</div>
+      <h2>Đặt hàng thành công!</h2>
+      <p>Cảm ơn bạn đã mua sắm tại StyleZone.</p>
+
+      <div class="order-code">
+        <span>Mã đơn hàng</span>
+        <strong id="orderId">Đang tải...</strong>
+      </div>
+
+      <div id="orderDetails" class="order-details"></div>
+
+      <div class="success-actions">
+        <a href="index.html" class="primary-button">Tiếp tục mua sắm</a>
+        <a href="cart.html">Xem giỏ hàng</a>
+      </div>
+    </section>
+
+    <section id="orderNotFound" class="empty-cart" hidden>
+      <h2>Không tìm thấy đơn hàng</h2>
+      <p>Chưa có đơn hàng mới được ghi nhận trên trình duyệt này.</p>
+      <a href="index.html" class="primary-button">Về trang chủ</a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© 2026 StyleZone. Website thực hành môn Tester.</p>
+  </footer>
+</body>
+</html>

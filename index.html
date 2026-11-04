@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StyleZone - Cửa hàng thời trang</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/products.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+
+<body>
+  <header class="header">
+    <a href="index.html" class="logo">StyleZone<span>.</span></a>
+
+    <nav class="navigation">
+      <a href="#home">Trang chủ</a>
+      <a href="#products">Sản phẩm</a>
+      <a href="cart.html">
+        Giỏ hàng (<span id="cartCount">0</span>)
+      </a>
+      <a href="admin-orders.html">Quản lý đơn hàng</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <p class="eyebrow">BỘ SƯU TẬP MỚI</p>
+        <h1>Phong cách của riêng bạn</h1>
+        <p>
+          Khám phá những sản phẩm thời trang phù hợp
+          với phong cách hằng ngày của bạn.
+        </p>
+        <a href="#products" class="primary-button">
+          Khám phá ngay
+        </a>
+      </div>
+    </section>
+
+    <section class="shop-section" id="products">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">STYLEZONE COLLECTION</p>
+          <h2>Sản phẩm nổi bật</h2>
+        </div>
+        <p id="resultCount">0 sản phẩm</p>
+      </div>
+
+      <div class="filter-panel">
+        <div class="field">
+          <label for="searchInput">Tìm kiếm</label>
+          <input
+            type="search"
+            id="searchInput"
+            placeholder="Nhập tên sản phẩm..."
+          >
+        </div>
+
+        <div class="field">
+          <label for="categoryFilter">Danh mục</label>
+          <select id="categoryFilter">
+            <option value="all">Tất cả danh mục</option>
+            <option value="Áo">Áo</option>
+            <option value="Quần">Quần</option>
+            <option value="Váy">Váy</option>
+            <option value="Áo khoác">Áo khoác</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="minPrice">Giá thấp nhất (đ)</label>
+          <input
+            type="number"
+            id="minPrice"
+            min="0"
+            placeholder="0"
+          >
+        </div>
+
+        <div class="field">
+          <label for="maxPrice">Giá cao nhất (đ)</label>
+          <input
+            type="number"
+            id="maxPrice"
+            min="0"
+            placeholder="Không giới hạn"
+          >
+        </div>
+
+        <div class="field">
+          <label for="sortFilter">Sắp xếp</label>
+          <select id="sortFilter">
+            <option value="default">Mặc định</option>
+            <option value="asc">Giá tăng dần</option>
+            <option value="desc">Giá giảm dần</option>
+          </select>
+        </div>
+
+        <button type="button" id="resetButton" class="reset-button">
+          Xóa bộ lọc
+        </button>
+      </div>
+
+      <p id="message" class="message" role="status"></p>
+
+      <div id="productList" class="product-grid"></div>
+    </section>
+  </main>
+
+  <dialog id="cartAddedDialog" class="cart-added-dialog" aria-labelledby="cartAddedTitle">
+    <div class="cart-added-content">
+      <button
+        type="button"
+        id="closeCartAddedDialog"
+        class="cart-added-close"
+        aria-label="Đóng thông báo"
+      >
+        &times;
+      </button>
+      <div class="cart-added-success-icon" aria-hidden="true">✓</div>
+      <p class="eyebrow">ĐÃ THÊM VÀO GIỎ HÀNG</p>
+      <h2 id="cartAddedTitle">Thêm sản phẩm thành công!</h2>
+      <div class="cart-added-product">
+        <div id="cartAddedImage" class="cart-added-image" aria-hidden="true"></div>
+        <div class="cart-added-product-info">
+          <h3 id="cartAddedName"></h3>
+          <p id="cartAddedPrice"></p>
+          <p id="cartAddedQuantity"></p>
+        </div>
+      </div>
+      <div class="cart-added-actions">
+        <button type="button" id="continueShoppingButton" class="continue-shopping-button">
+          Tiếp tục mua sắm
+        </button>
+        <a href="cart.html" id="viewCartButton" class="view-cart-button">
+          Xem giỏ hàng
+        </a>
+      </div>
+    </div>
+  </dialog>
+
+  <footer class="footer">
+    <p>© 2026 StyleZone. Website thực hành môn Tester.</p>
+  </footer>
+</body>
+</html>

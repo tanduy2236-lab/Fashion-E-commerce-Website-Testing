@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quản lý đơn hàng - StyleZone Admin</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/admin-orders.js" defer></script>
+</head>
+<body>
+  <header class="header">
+    <a href="index.html" class="logo">StyleZone<span>.</span></a>
+    <nav class="navigation">
+      <a href="index.html">Trang cửa hàng</a>
+      <a href="cart.html">Giỏ hàng</a>
+    </nav>
+  </header>
+
+  <main class="admin-orders-section">
+    <div class="admin-page-heading">
+      <div>
+        <p class="eyebrow">ADMINISTRATION</p>
+        <h1>Quản lý đơn hàng</h1>
+        <p class="admin-description">
+          Theo dõi, tìm kiếm và cập nhật trạng thái đơn hàng.
+        </p>
+      </div>
+      <button type="button" id="refreshButton" class="admin-refresh-button">
+        Làm mới danh sách
+      </button>
+    </div>
+
+    <section class="order-statistics" aria-label="Thống kê đơn hàng">
+      <article class="order-stat-card">
+        <span>Tổng đơn hàng</span>
+        <strong id="totalOrders">0</strong>
+      </article>
+      <article class="order-stat-card">
+        <span>Chờ xác nhận</span>
+        <strong id="pendingOrders">0</strong>
+      </article>
+      <article class="order-stat-card">
+        <span>Đang giao hàng</span>
+        <strong id="shippingOrders">0</strong>
+      </article>
+      <article class="order-stat-card">
+        <span>Đã hoàn thành</span>
+        <strong id="completedOrders">0</strong>
+      </article>
+    </section>
+
+    <section class="admin-order-panel">
+      <div class="admin-filter-row">
+        <div class="admin-search">
+          <label for="orderSearch">Tìm kiếm đơn hàng</label>
+          <input
+            type="search"
+            id="orderSearch"
+            placeholder="Nhập mã đơn, tên hoặc số điện thoại..."
+          >
+        </div>
+
+        <div class="admin-status-filter">
+          <label for="statusFilter">Trạng thái</label>
+          <select id="statusFilter">
+            <option value="ALL">Tất cả trạng thái</option>
+            <option value="PENDING">Chờ xác nhận</option>
+            <option value="CONFIRMED">Đã xác nhận</option>
+            <option value="SHIPPING">Đang giao hàng</option>
+            <option value="COMPLETED">Đã giao thành công</option>
+            <option value="CANCELLED">Đã hủy</option>
+          </select>
+        </div>
+      </div>
+
+      <p id="adminMessage" class="admin-message" role="status"></p>
+      <p id="orderResultCount" class="admin-result-count">0 đơn hàng</p>
+
+      <div class="admin-table-wrapper">
+        <table class="admin-order-table">
+          <thead>
+            <tr>
+              <th>Mã đơn</th>
+              <th>Người nhận</th>
+              <th>Ngày đặt</th>
+              <th>Tổng tiền</th>
+              <th>Thanh toán</th>
+              <th>Trạng thái</th>
+            </tr>
+          </thead>
+          <tbody id="orderTableBody"></tbody>
+        </table>
+      </div>
+
+      <div id="emptyOrders" class="admin-empty-state" hidden>
+        <h3>Chưa có đơn hàng</h3>
+        <p>Hãy đặt một đơn hàng từ cửa hàng để kiểm tra chức năng quản trị.</p>
+        <a href="index.html" class="primary-button">Đến cửa hàng</a>
+      </div>
+    </section>
+
+    <section id="orderDetailSection" class="admin-order-panel order-detail-panel" hidden>
+      <div class="order-detail-heading">
+        <div>
+          <p class="eyebrow">ORDER DETAILS</p>
+          <h2 id="detailOrderId">Chi tiết đơn hàng</h2>
+        </div>
+        <button type="button" id="closeDetailButton" class="admin-refresh-button">
+          Đóng chi tiết
+        </button>
+      </div>
+
+      <div id="orderDetailContent"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© 2026 StyleZone. Trang quản trị phục vụ thực hành môn Tester.</p>
+  </footer>
+</body>
+</html>

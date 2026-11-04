@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Giỏ hàng - StyleZone</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/products.js" defer></script>
+  <script src="js/cart.js" defer></script>
+</head>
+
+<body>
+  <header class="header">
+    <a href="index.html" class="logo">StyleZone<span>.</span></a>
+
+    <nav class="navigation">
+      <a href="index.html">Tiếp tục mua sắm</a>
+      <a href="cart.html">
+        Giỏ hàng (<span id="cartCount">0</span>)
+      </a>
+    </nav>
+  </header>
+
+  <main class="cart-section">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">YOUR SHOPPING BAG</p>
+        <h2>Giỏ hàng của bạn</h2>
+      </div>
+      <a href="index.html" class="continue-link">
+        ← Tiếp tục mua sắm
+      </a>
+    </div>
+
+    <p id="cartMessage" class="message" role="status"></p>
+
+    <div id="emptyCart" class="empty-cart" hidden>
+      <div class="empty-cart-icon">empty</div>
+      <h3>Giỏ hàng đang trống</h3>
+      <p>Hãy khám phá sản phẩm và thêm vào giỏ hàng.</p>
+      <a href="index.html" class="primary-button">
+        Mua sắm ngay
+      </a>
+    </div>
+
+    <div id="cartContent" class="cart-layout">
+      <section>
+        <div id="cartItems" class="cart-items"></div>
+      </section>
+
+      <aside class="cart-summary">
+        <h3>Tóm tắt đơn hàng</h3>
+
+        <div class="summary-row">
+            <span>Số lượng sản phẩm</span>
+            <strong id="summaryQuantity">0</strong>
+        </div>
+
+        <div class="summary-row">
+            <span>Tạm tính</span>
+            <strong id="subtotal">0 đ</strong>
+        </div>
+        <div class="voucher-section">
+            <label for="voucherInput">Mã giảm giá</label>
+
+            <div class="voucher-input-group">
+            <input
+                type="text"
+                id="voucherInput"
+                placeholder="Nhập mã voucher"
+                autocomplete="off"
+            >
+            <button type="button" id="applyVoucherButton">
+                Áp dụng
+            </button>
+            </div>
+
+            <p id="voucherMessage" class="voucher-message" role="status"></p>
+
+            <button
+            type="button"
+            id="removeVoucherButton"
+            class="remove-voucher-button"
+            hidden
+            >
+            Xóa mã giảm giá
+            </button>
+        </div>
+        <div class="summary-row discount-row" id="discountRow" hidden>
+            <span>Giảm giá</span>
+            <strong id="discountAmount">-0 đ</strong>
+        </div>
+
+        <div class="summary-row total-row">
+            <span>Tổng thanh toán</span>
+            <strong id="total">0 đ</strong>
+        </div>
+
+        <button type="button" id="checkoutButton" class="checkout-button">
+            Tiến hành đặt hàng
+        </button>
+
+        <p class="summary-note">
+            Phí vận chuyển chưa được tính trong tổng thanh toán.
+        </p>
+        </aside>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>© 2026 StyleZone. Website thực hành môn Tester.</p>
+  </footer>
+</body>
+</html>

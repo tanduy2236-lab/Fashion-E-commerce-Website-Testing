@@ -1,0 +1,188 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đặt hàng - StyleZone</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/products.js" defer></script>
+  <script src="js/checkout.js" defer></script>
+</head>
+<body>
+  <header class="header">
+    <a href="index.html" class="logo">StyleZone<span>.</span></a>
+    <nav class="navigation">
+      <a href="index.html">Trang chủ</a>
+      <a href="cart.html">Quay lại giỏ hàng</a>
+    </nav>
+  </header>
+
+  <main class="checkout-section">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">CHECKOUT</p>
+        <h2>Thông tin đặt hàng</h2>
+      </div>
+    </div>
+
+    <p id="checkoutMessage" class="message" role="status"></p>
+
+    <div id="emptyCheckout" class="empty-cart" hidden>
+      <div class="empty-cart-icon">empty</div>
+      <h3>Chưa có sản phẩm để đặt hàng</h3>
+      <p>Vui lòng thêm sản phẩm vào giỏ trước khi đặt hàng.</p>
+      <a href="index.html" class="primary-button">Tiếp tục mua sắm</a>
+    </div>
+
+    <div id="checkoutContent" class="checkout-layout">
+      <form id="checkoutForm" class="checkout-form" novalidate>
+        <section class="checkout-panel">
+          <h3>1. Thông tin người nhận</h3>
+
+          <div class="form-field">
+            <label for="fullName">Họ và tên *</label>
+            <input
+              type="text"
+              id="fullName"
+              name="fullName"
+              maxlength="100"
+              autocomplete="name"
+              required
+            >
+            <small class="field-error" id="fullNameError"></small>
+          </div>
+
+          <div class="form-field">
+            <label for="phone">Số điện thoại *</label>
+            <input
+              type="tel"
+              id="phone"
+              name="phone"
+              maxlength="15"
+              autocomplete="tel"
+              placeholder="Ví dụ: 0912345678"
+              required
+            >
+            <small class="field-error" id="phoneError"></small>
+          </div>
+
+          <div class="form-field">
+            <label for="email">Email *</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              maxlength="150"
+              autocomplete="email"
+              placeholder="ban@example.com"
+              required
+            >
+            <small class="field-error" id="emailError"></small>
+          </div>
+
+          <div class="form-field">
+            <label for="address">Địa chỉ nhận hàng *</label>
+            <textarea
+              id="address"
+              name="address"
+              rows="3"
+              maxlength="300"
+              autocomplete="street-address"
+              required
+            ></textarea>
+            <small class="field-error" id="addressError"></small>
+          </div>
+
+          <div class="form-field">
+            <label for="note">Ghi chú</label>
+            <textarea
+              id="note"
+              name="note"
+              rows="2"
+              maxlength="500"
+              placeholder="Ghi chú thêm cho người giao hàng..."
+            ></textarea>
+          </div>
+        </section>
+
+        <section class="checkout-panel">
+          <h3>2. Phương thức thanh toán</h3>
+
+          <label class="payment-option">
+            <input
+              type="radio"
+              name="paymentMethod"
+              value="COD"
+              checked
+            >
+            <span>
+              <strong>Thanh toán khi nhận hàng (COD)</strong>
+              <small>Thanh toán khi nhận được sản phẩm.</small>
+            </span>
+          </label>
+
+          <label class="payment-option">
+            <input
+              type="radio"
+              name="paymentMethod"
+              value="BANK_TRANSFER"
+            >
+            <span>
+              <strong>Chuyển khoản ngân hàng</strong>
+              <small>Chỉ mô phỏng phương thức thanh toán, chưa chuyển tiền thật.</small>
+            </span>
+          </label>
+        </section>
+
+        <p class="required-note">* Là thông tin bắt buộc.</p>
+
+        <button type="submit" id="placeOrderButton" class="checkout-button">
+          Xác nhận đặt hàng
+        </button>
+
+        <a href="cart.html" class="back-to-cart">← Quay lại giỏ hàng</a>
+      </form>
+
+      <aside class="checkout-panel order-summary">
+        <h3>Đơn hàng của bạn</h3>
+
+        <div id="checkoutItems" class="checkout-items"></div>
+
+        <div class="summary-row">
+          <span>Số lượng</span>
+          <strong id="checkoutQuantity">0</strong>
+        </div>
+
+        <div class="summary-row">
+          <span>Tạm tính</span>
+          <strong id="checkoutSubtotal">0 đ</strong>
+        </div>
+
+        <div class="summary-row" id="checkoutDiscountRow" hidden>
+          <span>Giảm giá</span>
+          <strong id="checkoutDiscount">-0 đ</strong>
+        </div>
+
+        <div class="summary-row">
+          <span>Phí vận chuyển</span>
+          <strong>0 đ</strong>
+        </div>
+
+        <div class="summary-row total-row">
+          <span>Tổng thanh toán</span>
+          <strong id="checkoutTotal">0 đ</strong>
+        </div>
+
+        <p class="summary-note">
+          Tổng tiền được tính từ giỏ hàng và voucher hiện tại.
+        </p>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>© 2026 StyleZone. Website thực hành môn Tester.</p>
+  </footer>
+</body>
+</html>
