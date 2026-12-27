@@ -106,6 +106,12 @@ npx playwright test --ui
 
 Cấu hình kiểm thử nằm trong `playwright.config.js`. Máy chủ test sẽ tự động chạy tại `http://127.0.0.1:4173`.
 
+## Bằng chứng kiểm thử
+
+- [Tổng hợp bằng chứng test](TEST_EVIDENCE.md)
+- [Báo cáo Playwright HTML](playwright-report/index.html)
+- [Kết quả chạy gần nhất](test-results/.last-run.json)
+
 ## Nhóm kiểm thử
 
 - `product.spec.js`: hiển thị, tìm kiếm, lọc, sắp xếp và khoảng giá.
